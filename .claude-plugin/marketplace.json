@@ -12,11 +12,7 @@
     {
       "name": "socialconductor-plugin",
       "description": "Control all SocialConductor AI comment bots (Facebook/Instagram, YouTube, TikTok) from Claude — status, pause/resume, logs, leads, block list, manual replies, regenerate replies, drafts, approvals, analytics, AI teaching, prompt management, vacation mode, viral vault, and advanced settings.",
-      "source": "./plugins/socialconductor-plugin",
-      "strict": false,
-      "skills": [
-        "./plugins/socialconductor-plugin/skills/socialconductor"
-      ]
+      "source": "./plugins/socialconductor-plugin"
     }
   ]
 }
