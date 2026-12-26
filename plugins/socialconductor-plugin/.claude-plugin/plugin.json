@@ -1,8 +1,8 @@
 {
   "name": "socialconductor-plugin",
   "displayName": "SocialConductor AI",
-  "version": "2.0.0",
-  "description": "Control all SocialConductor AI comment bots (Facebook/Instagram, YouTube, TikTok) from Claude.",
+  "version": "2.1.0",
+  "description": "Control your SocialConductor AI comment bots (Facebook/Instagram and YouTube) from Claude.",
   "author": {
     "name": "SocialConductor.AI",
     "email": "support@socialconductor.ai",
@@ -16,7 +16,6 @@
     "facebook",
     "instagram",
     "youtube",
-    "tiktok",
     "comments",
     "analytics"
   ]
