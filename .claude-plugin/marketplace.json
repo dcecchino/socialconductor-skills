@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "AI-powered social media comment automation for Facebook/Instagram and YouTube. Control your bots from Claude: pause, resume, logs, leads, analytics, drafts, AI teaching, and more.",
-    "version": "2.1.0"
+    "version": "2.1.1"
   },
   "plugins": [
     {

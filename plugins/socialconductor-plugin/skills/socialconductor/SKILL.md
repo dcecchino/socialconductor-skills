@@ -5,7 +5,7 @@ description: "Manage your SocialConductor AI comment automation bots from any ch
 
 # SocialConductor — Facebook, Instagram & YouTube
 
-Control your SocialConductor AI comment bots from WhatsApp, Slack, Telegram, or iMessage.
+Control your SocialConductor AI comment bots by chatting with Claude.
 
 ## Platforms
 
@@ -15,7 +15,7 @@ Control your SocialConductor AI comment bots from WhatsApp, Slack, Telegram, or 
 | 📺 YouTube | ✅ Live | studio.socialconductor.ai |
 
 Each platform uses its own API key. You can connect one or both —
-commands are prefixed by platform so OpenClaw always knows which bot you mean.
+commands are prefixed by platform so it is always clear which bot you mean.
 
 ---
 
@@ -86,7 +86,7 @@ Say:
 
 > connect my facebook page
 
-OpenClaw registers you and sends a browser link. Open it, log in with Facebook
+You are registered and given a one-time browser link. Open it, log in with Facebook
 (~30 seconds), close the tab. All Facebook and Instagram commands are now active.
 
 > **Important:** Before the bot can post live replies, you must accept the
@@ -124,19 +124,6 @@ After the trial, visit podium.socialconductor.ai/upgrade to subscribe.
 | show my facebook pages | All connected pages with status and plan |
 | connect my facebook page | Get a one-time browser link |
 
-## Facebook / Instagram — Reviews (FB only)
-
-| Say this | What happens |
-|----------|-------------|
-| show facebook reviews | Recent Google/FB business reviews |
-| show facebook review drafts | Pending AI-drafted review replies |
-| reply to review [id] saying [text] | Post or update a review reply |
-| generate reply for review [id] | AI-generates a review reply |
-| feedback on review reply [id] | Submit thumbs-up/down on an AI review reply |
-| show facebook reviews analytics | Review response rate and sentiment stats |
-| show facebook reviews settings | View review reply configuration |
-| update facebook reviews settings | Update review reply configuration |
-
 ## Facebook / Instagram — Security
 
 | Say this | What happens |
@@ -161,7 +148,7 @@ Say:
 
 > connect my youtube channel
 
-OpenClaw registers you and sends a browser link. Open it, sign in with Google
+You are registered and given a one-time browser link. Open it, sign in with Google
 (30 seconds), close the tab. All YouTube commands are now active.
 
 ## YouTube — Commands
@@ -197,11 +184,44 @@ https://studio.socialconductor.ai/api/openclaw/
 
 ## Auth & Privacy
 
-**API Keys:** The environment variables (`SC_FB_API_KEY`, `SC_YT_API_KEY`) are **SocialConductor-issued API keys** generated from your SocialConductor dashboard. They are *not* your native Meta or Google passwords or OAuth tokens. You only need to provide the keys for the specific platforms you wish to automate.
+**Where the key comes from:** There is nothing to copy from a dashboard. The key is issued when you connect:
 
-**Registration & Data Privacy:** When you run a `connect` command, OpenClaw sends only a secure, anonymous identifier (`{"openclaw_user_id": "..."}`) to the SocialConductor API via `POST /api/openclaw/register` to generate your one-time browser link. **No chat history, personal data, or agent context is transmitted during this registration phase.**
+1. Say `connect my facebook page` or `connect my youtube channel`.
+2. Open the one-time link you are given.
+3. Sign in with Facebook or Google. Your SocialConductor account is now linked to that key.
 
-Tokens are stored locally by OpenClaw and sent as `Authorization: Bearer <key>` on every call. Keys are SHA-256 hashed before server-side storage — the plaintext is never saved remotely.
+Each platform has its own SocialConductor-issued key (`SC_FB_API_KEY`, `SC_YT_API_KEY`). They are *not* your Meta or Google passwords or OAuth tokens. Connect only the platforms you want to use.
+
+**Registration & Data Privacy:** Connecting sends only a random, anonymous identifier (`{"openclaw_user_id": "..."}`) to `POST /api/openclaw/register`, which answers with the key once. **No chat history, personal data, or agent context is sent.** The key is then sent as `Authorization: Bearer <key>` on every call. The server keeps only a SHA-256 hash of it, so a lost key cannot be shown again.
+
+The API path keeps the name `openclaw` for compatibility; it is the same API for every chat client.
+
+## Using this in Claude
+
+Follow these steps so the user connects once and stays connected.
+
+**Find the key.** For each platform, use the first of these that exists:
+
+1. The environment variable `SC_FB_API_KEY` or `SC_YT_API_KEY`.
+2. The key file `~/.socialconductor/keys` (on Windows `%USERPROFILE%\.socialconductor\keys`), which holds lines such as `SC_FB_API_KEY=...`.
+
+**If there is no key,** and the user asks to connect or runs a command that needs one:
+
+1. Make a random identifier once (a UUID) and keep it in the key file as `SC_USER_ID=...`. Reuse it for both platforms.
+2. `POST {base}/register` with JSON `{"openclaw_user_id": "<SC_USER_ID>"}`. Take `api_key` from the answer.
+3. Save the key to the key file straight away. Create the folder and file readable by the user only (`chmod 700` the folder, `chmod 600` the file). The key is shown only once: if it is not saved, the user has to connect again.
+4. `POST {base}/link_token` with the key as Bearer token. Give the user the `link_url` from the answer and tell them it expires in 30 minutes.
+5. After they say they have signed in, call `GET {base}/status` to confirm the page or channel is linked.
+
+**Rules for the key.**
+
+- Never show a key in the chat, in a summary, or in a command the user can see echoed. Pass it from the file or environment into the request.
+- Never ask the user to paste a key into the chat.
+- Do not register again when a key already exists. Each registration makes a new key that must be linked again.
+- An `unauthorized` answer means the saved key is no longer valid: say so, and offer to connect again. Do not retry in a loop.
+- If there is no shell or file access in this session, say that the connection will last for this conversation only, and keep the key out of the visible text.
+
+`{base}` is the platform's base URL from the table below without `/register`, for example `https://podium.socialconductor.ai/api/openclaw`.
 
 | Platform | Register endpoint |
 |----------|-------------------|
@@ -218,7 +238,7 @@ All routes require `Authorization: Bearer <key>` except `/register`.
 
 | Method | Route | Description |
 |--------|-------|-------------|
-| POST | /api/openclaw/register | Register OpenClaw user, get API key |
+| POST | /api/openclaw/register | Register, get an API key (shown once) |
 | POST | /api/openclaw/link_token | Get one-time browser OAuth link |
 | GET | /api/openclaw/status | Bot status, plan, usage, recent replies |
 | POST | /api/openclaw/hold | Pause or resume AI replies |
@@ -275,13 +295,6 @@ All routes require `Authorization: Bearer <key>` except `/register`.
 | POST | /api/openclaw/block | Block a user |
 | POST | /api/openclaw/unblock | Unblock a user |
 | GET | /api/openclaw/security_audits | Prompt-injection / system-leak audit log |
-| GET | /api/openclaw/reviews | Business reviews |
-| GET | /api/openclaw/reviews/drafts | Pending AI-drafted review replies |
-| POST,PUT,DELETE | /api/openclaw/reviews/\<id\>/reply | Post, update, or delete a review reply |
-| POST | /api/openclaw/reviews/\<id\>/generate | AI-generate a review reply |
-| POST | /api/openclaw/reviews/\<id\>/feedback | Thumbs-up/down on a review reply |
-| GET | /api/openclaw/reviews/analytics | Review response rate and sentiment |
-| GET,POST | /api/openclaw/reviews/settings | View/update review reply configuration |
 
 ### YouTube Only
 
@@ -324,7 +337,7 @@ you a full mobile dashboard — no browser required.
 - Multiple themes: Glass, AMOLED, Dark Pro, and Slate Clean
 - Demo mode for evaluating features before connecting accounts
 
-The app and the OpenClaw chat interface share the same backend — changes made
+The app and this skill share the same backend — changes made
 in one are immediately reflected in the other.
 
 ---
