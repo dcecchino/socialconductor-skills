@@ -1,8 +1,23 @@
 {
   "name": "socialconductor-plugin",
+  "displayName": "SocialConductor AI",
   "version": "2.0.0",
   "description": "Control all SocialConductor AI comment bots (Facebook/Instagram, YouTube, TikTok) from Claude.",
-  "skills": [
-    "./skills/socialconductor"
+  "author": {
+    "name": "SocialConductor.AI",
+    "email": "support@socialconductor.ai",
+    "url": "https://socialconductor.ai"
+  },
+  "homepage": "https://socialconductor.ai",
+  "repository": "https://github.com/dcecchino/socialconductor-skills",
+  "license": "MIT-0",
+  "keywords": [
+    "social-media",
+    "facebook",
+    "instagram",
+    "youtube",
+    "tiktok",
+    "comments",
+    "analytics"
   ]
 }
