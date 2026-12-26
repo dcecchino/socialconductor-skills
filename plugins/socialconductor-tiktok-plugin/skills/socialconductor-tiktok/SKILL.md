@@ -1,32 +1,6 @@
 ---
 name: socialconductor
-description: >
-  Manage your SocialConductor AI comment automation bots from any chat app.
-  Control Facebook, Instagram, YouTube, and TikTok — check status, pause or
-  resume AI replies, view comment logs, manage leads, block users, and post
-  manual replies — all without opening a browser. Automate social media
-  comment responses with AI across multiple platforms.
-summary: >
-  AI-powered social media comment automation for Facebook, Instagram, YouTube,
-  and TikTok. Control your bots via chat — pause, resume, view logs, manage
-  leads, block users, post manual replies.
-tags:
-  - social-media
-  - automation
-  - facebook
-  - instagram
-  - youtube
-  - tiktok
-  - comments
-  - ai-replies
-  - marketing
-  - saas
-version: "1.7.1"
-metadata:
-  openclaw:
-    emoji: "🤖"
-    homepage: https://podium.socialconductor.ai
-    always: false
+description: "Manage your SocialConductor AI comment automation bots from any chat app. Control Facebook, Instagram, YouTube, and TikTok: check status, pause or resume AI replies, view comment logs, manage leads, block users, and post manual replies, all without opening a browser. Automate social media comment responses with AI across multiple platforms."
 ---
 
 # SocialConductor — Facebook, Instagram, YouTube & TikTok
