@@ -1,7 +1,7 @@
 {
   "name": "socialconductor-plugin",
   "displayName": "SocialConductor AI",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Control your SocialConductor AI comment bots (Facebook/Instagram and YouTube) from Claude.",
   "author": {
     "name": "SocialConductor.AI",
