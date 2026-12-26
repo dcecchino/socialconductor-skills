@@ -1,9 +1,9 @@
 ---
 name: socialconductor
-description: "Manage your SocialConductor AI comment automation bots from any chat app. Control Facebook, Instagram, YouTube, and TikTok: check status, pause or resume AI replies, view comment logs, manage leads, block users, post manual replies, regenerate AI replies, view analytics, manage prompts, control drafts and approvals, teach the AI, manage vacation mode, and access the viral vault, all without opening a browser."
+description: "Manage your SocialConductor AI comment automation bots from any chat app. Control Facebook, Instagram, and YouTube: check status, pause or resume AI replies, view comment logs, manage leads, block users, post manual replies, regenerate AI replies, view analytics, manage prompts, control drafts and approvals, teach the AI, manage vacation mode, and access the viral vault, all without opening a browser."
 ---
 
-# SocialConductor — Facebook, Instagram, YouTube & TikTok
+# SocialConductor — Facebook, Instagram & YouTube
 
 Control your SocialConductor AI comment bots from WhatsApp, Slack, Telegram, or iMessage.
 
@@ -13,16 +13,15 @@ Control your SocialConductor AI comment bots from WhatsApp, Slack, Telegram, or 
 |----------|--------|-----------| 
 | 👥 Facebook / Instagram | ✅ Live | podium.socialconductor.ai |
 | 📺 YouTube | ✅ Live | studio.socialconductor.ai |
-| 🎵 TikTok | ✅ Live | violin.socialconductor.ai |
 
-Each platform uses its own API key. You can connect one, two, or all three —
+Each platform uses its own API key. You can connect one or both —
 commands are prefixed by platform so OpenClaw always knows which bot you mean.
 
 ---
 
 ## Cross-Platform Core Features
 
-These commands work on all three platforms. Prefix with `facebook`, `youtube`, or `tiktok`.
+These commands work on both platforms. Prefix with `facebook` or `youtube`.
 
 ### Drafts & Approvals
 
@@ -196,68 +195,9 @@ https://studio.socialconductor.ai/api/openclaw/
 
 ---
 
-## TikTok — Account Requirements
-
-> ✅ **TikTok works with standard creator accounts.**
-> No business account or special setup is required — any normal TikTok creator
-> account can connect. Just make sure your account is active and can post/comment.
-
-## TikTok — Setup (first time only)
-
-Say:
-
-> connect my tiktok account
-
-OpenClaw registers you and sends a browser link. Open it on your phone or
-computer, scan the TikTok QR code, close the tab. All TikTok commands are now active.
-
-> **QR note:** TikTok login requires a QR code scanned in a real browser.
-> OpenClaw sends you a link — it cannot embed the QR in chat.
-> The link expires in 15 minutes.
-
-### TikTok Trial
-
-New accounts get a **7-day free trial** with up to 30 AI replies per day.
-After the trial, visit violin.socialconductor.ai/upgrade to subscribe.
-Expired trial channels are automatically removed from polling.
-
-## TikTok — Commands
-
-| Say this | What happens |
-|----------|-------------|
-| check my tiktok bot | Mode, plan, trial status, daily usage, last 3 replies |
-| pause my tiktok bot | Hold ON — replies stop |
-| resume my tiktok bot | Hold OFF — replies resume |
-| show recent tiktok comments | Last 5 log entries |
-| show posted tiktok comments | Only successfully posted replies |
-| show tiktok skipped comments | Comments the bot filtered |
-| show tiktok leads | Lead-flagged comments |
-| reply to tiktok comment abc123 saying Great video! | Posts manual reply via Playwright |
-| check tiktok reply status [job_id] | Poll status of an async Playwright reply job |
-| regenerate tiktok reply for comment abc123 | Re-runs AI on that comment with current settings |
-| block @username | Adds @username to block list |
-| unblock @username | Removes @username from block list |
-| show blocked tiktok users | Lists all blocked accounts |
-| show my tiktok videos | Video polling status |
-| show stale tiktok videos | Videos with no recent activity |
-| reactivate tiktok video abc123 | Resumes polling that video |
-| connect my tiktok account | Get a QR code browser link |
-| tiktok simulation mode on | Replies generated but not posted |
-| tiktok simulation mode off | Bot posts for real |
-| enable tiktok bot | Turns on auto-reply |
-| disable tiktok bot | Turns off auto-reply |
-| fast tiktok response mode | Sets delay to fast |
-| aggressive tiktok response mode | Sets delay to aggressive |
-| conservative tiktok response mode | Sets delay to conservative |
-
-## TikTok — Webhook Base URL
-https://violin.socialconductor.ai/api/openclaw/
-
----
-
 ## Auth & Privacy
 
-**API Keys:** The environment variables (`SC_FB_API_KEY`, `SC_YT_API_KEY`, `SC_TIKTOK_API_KEY`) are **SocialConductor-issued API keys** generated from your SocialConductor dashboard. They are *not* your native Meta, Google, or TikTok passwords or OAuth tokens. You only need to provide the keys for the specific platforms you wish to automate.
+**API Keys:** The environment variables (`SC_FB_API_KEY`, `SC_YT_API_KEY`) are **SocialConductor-issued API keys** generated from your SocialConductor dashboard. They are *not* your native Meta or Google passwords or OAuth tokens. You only need to provide the keys for the specific platforms you wish to automate.
 
 **Registration & Data Privacy:** When you run a `connect` command, OpenClaw sends only a secure, anonymous identifier (`{"openclaw_user_id": "..."}`) to the SocialConductor API via `POST /api/openclaw/register` to generate your one-time browser link. **No chat history, personal data, or agent context is transmitted during this registration phase.**
 
@@ -267,7 +207,6 @@ Tokens are stored locally by OpenClaw and sent as `Authorization: Bearer <key>` 
 |----------|-------------------|
 | Facebook / Instagram | https://podium.socialconductor.ai/api/openclaw/register |
 | YouTube | https://studio.socialconductor.ai/api/openclaw/register |
-| TikTok | https://violin.socialconductor.ai/api/openclaw/register |
 
 ---
 
@@ -344,17 +283,6 @@ All routes require `Authorization: Bearer <key>` except `/register`.
 | GET | /api/openclaw/reviews/analytics | Review response rate and sentiment |
 | GET,POST | /api/openclaw/reviews/settings | View/update review reply configuration |
 
-### TikTok Only
-
-| Method | Route | Description |
-|--------|-------|-------------|
-| GET | /api/openclaw/blocked | Blocked user list |
-| POST | /api/openclaw/block | Block a user |
-| POST | /api/openclaw/unblock | Unblock a user |
-| POST | /api/openclaw/qr_start_link | Start a TikTok QR login session |
-| GET | /api/openclaw/qr_poll_link | Poll QR login completion status |
-| GET | /api/openclaw/reply_status/\<job_id\> | Poll async Playwright reply job status |
-
 ### YouTube Only
 
 | Method | Route | Description |
@@ -369,7 +297,7 @@ All routes require `Authorization: Bearer <key>` except `/register`.
 |------------|---------|
 | `unauthorized` | API key missing or invalid |
 | `trial_expired` | 7-day trial ended — upgrade at the platform's /upgrade page |
-| `no_page` | Platform not linked yet — say "connect my facebook/tiktok/youtube account" |
+| `no_page` | Platform not linked yet — say "connect my facebook/youtube account" |
 | `terms_required` | Terms of service not accepted — visit podium.socialconductor.ai/terms |
 | `rate_limited` | Platform rate-limited this channel — bot resumes automatically |
 | `reply_failed` | Reply attempt failed — check dashboard for details |
@@ -379,19 +307,19 @@ All routes require `Authorization: Bearer <key>` except `/register`.
 ## 📱 iOS App — SocialConductor for iPhone
 
 Manage your bots natively from your iPhone. The SocialConductor iOS app gives
-you a full mobile dashboard for all three platforms — no browser required.
+you a full mobile dashboard — no browser required.
 
 **Download:** [SocialConductor on the App Store](https://apps.apple.com/us/app/socialconductor/id6764723628)
 
 **Requirements:** iOS 15.1 or later · Free · 31.7 MB
 
 **What's in the app:**
-- Unified mobile dashboard for Facebook/Instagram, YouTube, and TikTok
+- Unified mobile dashboard for Facebook/Instagram and YouTube
 - Real-time comment logs, leads, and reply management
 - AI Insights and analytics with enhanced graphs
 - Chat history with context and reply viewer
 - Pull-to-refresh comment logs
-- Live streaming support for Facebook, YouTube, and TikTok
+- Live streaming support for Facebook and YouTube
 - Push notifications for new comments and replies
 - Multiple themes: Glass, AMOLED, Dark Pro, and Slate Clean
 - Demo mode for evaluating features before connecting accounts
@@ -407,4 +335,3 @@ in one are immediately reflected in the other.
 - iOS App: https://apps.apple.com/us/app/socialconductor/id6764723628
 - Facebook Dashboard: https://podium.socialconductor.ai
 - YouTube Dashboard: https://studio.socialconductor.ai
-- TikTok Dashboard: https://violin.socialconductor.ai
